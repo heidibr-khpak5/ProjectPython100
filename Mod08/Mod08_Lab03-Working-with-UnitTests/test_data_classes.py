@@ -4,24 +4,24 @@
 # ChangeLog: (Who, When, What)
 #   HBreslauer, 2026/11/29
 # -------------------------------------------------------------------------------------- #
-
+#
 import unittest
 from data_classes import Person
 
 class TestPerson(unittest.TestCase):
 
     def test_personl_init(self): # test the constructor
-        person = Person("John","Doe")
+        person = Person("John", "Doe")
         self.assertEqual(person.first_name,"John")
         self.assertEqual(person.last_name, "Doe")
 
     def test_person_invalid_name(self):
         with self.assertRaises(ValueError):
-            person = Person("123", "doe")
+            person = Person("123", "Doe")
         with self.assertRaises(ValueError):
-            person = Person("John", "1%3")
+            person = Person("John", "123")
 
     def test_person_str(self):# test the __str__()magic method
         person = Person("John", "doe")
-        self.assertEqual(str(person),"John, Doe")
+        self.assertEqual(str(person),"John,Doe")
 

@@ -1,0 +1,32 @@
+[
+  {
+    "FirstName": "Bob",
+    "LastName": "Smith",
+    "GPA": 3.5
+  },
+  {
+    "FirstName": "Sue",
+    "LastName": "Jones",
+    "GPA": 4.0
+  },
+  {
+    "FirstName": "Heidi",
+    "LastName": "B",
+    "GPA": 2.2
+  },
+  {
+    "FirstName": "Axl",
+    "LastName": "Rose",
+    "GPA": 3.6
+  },
+  {
+    "FirstName": "Johnny",
+    "LastName": "Cash",
+    "GPA": 1.8
+  },
+  {
+    "FirstName": "Brianw",
+    "LastName": "Bealchboys",
+    "GPA": 3.8
+  }
+]

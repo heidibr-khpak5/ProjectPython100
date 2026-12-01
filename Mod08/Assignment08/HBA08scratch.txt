@@ -1,0 +1,26 @@
+Heidi's Assignment 08 scratch file.
+
+# ------------------------------------------------------------------------------------------------- #
+# Title: Assignment08
+# # Description: A collection of classes for managing the application
+# ChangeLog: (Who, When, What)
+# RRoot,1.5.2030,Created Script
+# HeidiBreslauer, 2026-11-30, started assignment08.
+# ------------------------------------------------------------------------------------------------- #
+
+class   comment block
+ class name here starts with cap
+    """
+    A class representing person data.
+
+    Properties:
+    - first_name (str): The person's first name.
+    - last_name (str): The person's last name.
+
+    ChangeLog:
+    - RRoot, 1.1.2030: Created the class.
+    - HBreslauer, 2026/12/01: what?
+    """
+
+
+

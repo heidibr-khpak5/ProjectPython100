@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------------------------- #
-# Title: Module for data_classes
+# Title: Module data_classes
 # Description: including objects:
 #   Person, Employees.
 #   will be used with UnitTest
@@ -8,6 +8,8 @@
 # HeidiBreslauer, 2026-11-30, started assignment08.
 # --------------------------------------------------------------
 from datetime import date
+
+employees: list= [ ]
 
 class Person:
     """

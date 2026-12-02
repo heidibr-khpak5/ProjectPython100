@@ -12,7 +12,8 @@ import processing_classes as proc
 import presentation_classes as pres
 
 # Beginning of the main body of this script
-students = proc.FileProcessor.read_data_from_file(file_name=data.FILE_NAME, student_data=data.students)
+students = proc.FileProcessor.read_data_from_file(file_name=data.FILE_NAME,
+                                                  student_data=data.students)
 
 # Repeat the following tasks
 while True:

@@ -129,13 +129,22 @@ class IO:
             employee_object = employee_type()
             employee_object.first_name = input("What is the employee's first name? ")
             employee_object.last_name = input("What is the employee's last name? ")
-            employee_object.review_date = input("What is their review date YYYY-MM-DD? ")
+            while True:
+                try:  # I want to get the user to input the correct date format instead of starting over. Need to clean up many error messages from different modules
+                    employee_object.review_date = input("What is their review date YYYY-MM-DD? ")
+                    break
+
+                except ValueError as e:
+                    IO.output_error_messages(
+                "Wrong format. Please enter in yyyy-mm-dd found in pres_cl"1
+                    ) # HB test to see if it works
+
             employee_object.review_rating = int(input("What is their review rating integer 1,2,3.4.5? "))
             employee_data.append(employee_object)
 
         except ValueError as e:
             IO.output_error_messages("That value is not the correct type of data!", e)
-        #    except Exception as e:
-        #            IO.output_error_messages("There was a non-specific error!", e)
+        except Exception as e:
+            IO.output_error_messages("There was a non-specific error!", e)
 
         return employee_data

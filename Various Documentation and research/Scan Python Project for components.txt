@@ -1,0 +1,301 @@
+
+Pythn method for scanning all files in a directory or project and for each file, show the topline for each variable, class , function, return (what is this a value, method, ?
+If you're trying to scan a Python project and produce a summary of each file's:
+
+Classes
+Functions/methods
+Variables
+Return types (if available)
+Top-level constants
+the best tool is Python's built-in ast module.
+
+A simple approach looks like this:
+
+
+
+import ast
+import os
+ 
+def scan_python_file(filepath):
+    with open(filepath, "r", encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+ 
+    print(f"\nFILE: {filepath}")
+ 
+    for node in tree.body:
+ 
+        # Classes
+        if isinstance(node, ast.ClassDef):
+            print(f"CLASS: {node.name}")
+ 
+        # Top-level functions
+        elif isinstance(node, ast.FunctionDef):
+            returns = "Unknown"
+ 
+            if node.returns:
+                if isinstance(node.returns, ast.Name):
+                    returns = node.returns.id
+ 
+            print(f"FUNCTION: {node.name} -> {returns}")
+ 
+        # Top-level variables/constants
+        elif isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    print(f"VARIABLE: {target.id}")
+ 
+ 
+def scan_project(root_folder):
+    for root, dirs, files in os.walk(root_folder):
+        for file in files:
+            if file.endswith(".py"):
+                scan_python_file(os.path.join(root, file))
+ 
+ 
+scan_project(".")
+Output might look like:
+
+
+
+FILE: person.py
+CLASS: Person
+VARIABLE: VERSION
+ 
+FILE: student.py
+CLASS: Student
+ 
+FILE: utilities.py
+FUNCTION: load_data -> dict
+FUNCTION: save_data -> bool
+VARIABLE: DEFAULT_PATH
+If you want methods inside classes too
+
+
+if isinstance(node, ast.ClassDef):
+    print(f"CLASS: {node.name}")
+ 
+    for item in node.body:
+        if isinstance(item, ast.FunctionDef):
+            print(f"    METHOD: {item.name}")
+Output:
+
+
+
+CLASS: Person
+    METHOD: __init__
+    METHOD: full_name
+ 
+CLASS: Student
+    METHOD: __init__
+    METHOD: calculate_gpa
+Return type meaning
+You asked:
+
+return (what is this a value, method, ?)
+
+The return type is simply what the function gives back.
+
+Examples:
+
+
+
+def get_name() -> str:
+    return "John"
+returns a str.
+
+
+
+def get_age() -> int:
+    return 25
+returns an int.
+
+
+
+def create_student() -> Student:
+    return Student("John", "Doe", 3.5)
+returns a Student object.
+
+
+
+def save_file() -> bool:
+    return True
+returns a bool.
+
+For a project documentation tool
+A really useful report format is:
+
+
+
+student.py
+ 
+Class Student(Person)
+    __init__(first_name, last_name, gpa)
+    calculate_gpa()
+ 
+Variables
+    MAX_GPA
+    MIN_GPA
+ 
+-------------------------------------------------
+ 
+json_helper.py
+ 
+Functions
+    load_json(filename) -> dict
+    save_json(filename, data) -> bool
+ 
+Variables
+    DEFAULT_FILE
+This gives you a quick "table of contents" for the entire project.
+
+As you get further into Python, learning the ast module is worth it. It's the same mechanism tools like linters, code analyzers, and documentation generators use to understand source code without actually running it.
+
+
+
+
+
+
+
+wow! great! now redirect output to a file or printer?
+Absolutely. In fact, I'd recommend writing to a file rather than the console once your project gets beyond a few files.
+
+Option 1: Redirect all output to a text file
+Replace your print() calls with file.write():
+
+
+
+def scan_python_file(filepath, output_file):
+    with open(filepath, "r", encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+ 
+    output_file.write(f"\nFILE: {filepath}\n")
+ 
+    for node in tree.body:
+ 
+        if isinstance(node, ast.ClassDef):
+            output_file.write(f"CLASS: {node.name}\n")
+ 
+        elif isinstance(node, ast.FunctionDef):
+            output_file.write(f"FUNCTION: {node.name}\n")
+ 
+        elif isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    output_file.write(f"VARIABLE: {target.id}\n")
+Then:
+
+
+
+with open("project_report.txt", "w", encoding="utf-8") as report:
+    scan_project(".", report)
+You will get:
+
+
+
+project_report.txt
+containing the results.
+
+Option 2: Print AND write to file
+I use this pattern a lot:
+
+
+
+def log(text, file):
+    print(text)
+    file.write(text + "\n")
+Then:
+
+
+
+log(f"CLASS: {node.name}", report)
+Everything goes both places.
+
+Option 3: CSV output
+Useful if you want to sort or filter later:
+
+
+
+import csv
+ 
+with open("project_report.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+ 
+    writer.writerow(["File", "Type", "Name"])
+ 
+    writer.writerow([filepath, "Class", node.name])
+Result:
+
+
+
+File,Type,Name
+person.py,Class,Person
+person.py,Method,full_name
+student.py,Class,Student
+Open directly in Excel.
+
+Option 4: JSON output (my favorite for code analysis)
+
+
+import json
+ 
+report = {
+    "person.py": {
+        "classes": ["Person"],
+        "functions": [],
+        "variables": ["VERSION"]
+    }
+}
+ 
+with open("project_report.json", "w") as f:
+    json.dump(report, f, indent=4)
+Result:
+
+
+
+{
+    "person.py": {
+        "classes": ["Person"],
+        "functions": [],
+        "variables": ["VERSION"]
+    }
+}
+Very easy for another Python program to read later.
+
+Option 5: HTML report
+Since you're learning Python and thinking about project structure, a surprisingly nice trick is to output HTML:
+
+
+
+report.write("<h1>Project Report</h1>")
+report.write(f"<h2>{filepath}</h2>")
+report.write(f"<p>Class: {node.name}</p>")
+Then open:
+
+
+
+project_report.html
+in your browser.
+
+For a project of 20-50 source files, an HTML report with collapsible sections becomes a pretty decent mini documentation system.
+
+Option 6: Send directly to printer
+On Windows:
+
+
+
+import os
+ 
+os.startfile("project_report.txt", "print")
+or
+
+
+
+os.startfile("project_report.html", "print")
+though honestly I'd generate the file first, inspect it, then print. Saves paper when your scanner finds 500 methods you forgot were there. 😄
+
+For someone like you who is building larger Python projects and trying to understand what's in the codebase, I'd lean toward JSON output for machine processing and HTML output for human reading. That's essentially the path many professional documentation tools take.
+
+
+
+
+

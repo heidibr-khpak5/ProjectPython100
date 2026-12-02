@@ -1,0 +1,165 @@
+UML drawings
+
+Oh yes. In fact, for class diagrams, PowerPoint wouldn't even make my top 5 choices. 😄
+
+For a Python/OOP course, I'd look at these:
+
+1. diagrams.net (formerly draw.io) ⭐ My recommendation
+
+Free, browser-based, and extremely popular.
+
+You drag boxes onto the canvas:
+
++--------------------+
+| Person             |
++--------------------+
+| first_name : str   |
+| last_name : str    |
++--------------------+
+| full_name()        |
++--------------------+
+
+          ^
+          |
++--------------------+
+| Student            |
++--------------------+
+| gpa : float        |
++--------------------+
+| calculate_gpa()    |
++--------------------+
+
+
+Advantages:
+
+Free
+Easy to learn
+UML templates built in
+Export to PDF, PNG, SVG
+No weird PowerPoint alignment headaches
+
+For a university class, this is probably what I'd use today.
+
+2. Visio
+
+The "professional" Microsoft solution.
+
+Advantages:
+
+UML templates
+Enterprise standard
+Nice diagrams
+
+Disadvantages:
+
+Cost
+Overkill for most student projects
+
+Unless your school gives it free, I'd skip it.
+
+3. Lucidchart
+
+Very nice online diagramming.
+
+Advantages:
+
+Easy UML diagrams
+Clean interface
+
+Disadvantages:
+
+Free tier limitations
+4. PlantUML ⭐ Future Power Tool
+
+This is where things get interesting.
+
+Instead of drawing diagrams, you write text:
+
+@startuml
+
+Person <|-- Student
+
+class Person {
+    first_name
+    last_name
+    full_name()
+}
+
+class Student {
+    gpa
+    calculate_gpa()
+}
+
+@enduml
+
+
+The software generates the diagram automatically.
+
+As a programmer you may eventually love this.
+
+Today? Maybe not. There's a learning curve.
+
+5. PyCharm Professional
+
+PyCharm Professional can generate UML diagrams from code.
+
+Community Edition generally doesn't include all the UML features.
+
+This is one of those "cool, but don't depend on it for school assignments" features.
+
+For your current Python class
+
+If your professor wants something like:
+
+Person
+    first_name
+    last_name
+    full_name()
+
+Student
+    gpa
+    calculate_gpa()
+
+Student inherits Person
+
+
+I'd use draw.io (diagrams.net) and call it done.
+
+You can produce a neat diagram in 10 minutes.
+
+An even simpler approach
+
+For the assignments you've been describing, I suspect the professor is not expecting industrial-strength UML.
+
+Even something like:
+
+Person
+-----------------
+first_name
+last_name
+
+Methods:
+full_name()
+
+         ▲
+         |
+Student
+-----------------
+gpa
+
+Methods:
+calculate_gpa()
+
+
+is probably sufficient.
+
+Remember, documentation serves the reader. If the diagram quickly communicates:
+
+Classes
+Inheritance
+Important attributes
+Important methods
+
+then it's doing its job.
+
+Honestly, Heidi, with the amount of inheritance and unit testing you've been working through lately, learning draw.io would probably give you the biggest payoff for the least effort. It hits a sweet spot between "napkin sketch" and "corporate UML architect gone wild." 😄

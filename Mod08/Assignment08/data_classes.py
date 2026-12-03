@@ -6,6 +6,7 @@
 # ChangeLog: (Who, When, What)
 # RRoot,1.5.2030,Created Script
 # HeidiBreslauer, 2026-11-30, started assignment08.
+# HeidiBreslauer, 2026-12-02, finished putting in code, get a module not found error (again, in addition to )
 # --------------------------------------------------------------
 from datetime import date
 

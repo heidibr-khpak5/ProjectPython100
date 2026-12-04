@@ -33,7 +33,7 @@ class TestFileProcessor(unittest.TestCase):
             json.dump(sample_data, file)
 
         # Call the read_data_from_file method and check if it returns the expected data
-        FileProcessor.read_data_from_file(self.temp_file_name, self.employee_data)
+        FileProcessor.read_employee_data_from_file(self.temp_file_name, self.employee_data,d_cl.Employee_type)
 
         # Assert that the employee_data list contains the expected employee objects
         self.assertEqual(len(self.employee_data), len(sample_data))

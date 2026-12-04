@@ -28,6 +28,10 @@ employees = proc_cl.FileProcessor.read_employee_data_from_file(
                 employee_data=employees,
                 employee_type=d_cl.Employee)  # Note this is the class name (ignore the warning)
 
+import os  #temporary
+print("CWD= ", os.getcwd())
+
+
 # Repeat the following tasks
 while True:
     pres_cl.IO.output_menu(menu=pres_cl.menu)

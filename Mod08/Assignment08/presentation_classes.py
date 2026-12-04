@@ -4,6 +4,7 @@
 #       output menu, output error messages,
 # ChangeLog: (Who, When, What)
 # HeidiBreslauer, 20261201, Created script
+# HeidiBreslauer, 20261203, fighting cwd, pycharm
 # -------------------------------------------------------------------------------------- #
 
 menu:str = '''
@@ -138,7 +139,7 @@ class IO:
                 except ValueError as e:
                     IO.output_error_messages(
                         "Wrong format. Please enter in yyyy-mm-dd "
-                        "found in pres_cl")    # HB test to see if it works
+                        "found in pres_cl",e)    # HB test to see if it works
 
             employee_object.review_rating = int(input("What is their review rating integer 1,2,3.4.5? "))
             employee_data.append(employee_object)

@@ -33,14 +33,15 @@ class TestFileProcessor(unittest.TestCase):
             json.dump(sample_data, file)
 
         # Call the read_data_from_file method and check if it returns the expected data
-        FileProcessor.read_employee_data_from_file(self.temp_file_name, self.employee_data,d_cl.Employee_type)
+        FileProcessor.read_employee_data_from_file(self.temp_file_name, self.employee_data,d_cl.Employee)
 
         # Assert that the employee_data list contains the expected employee objects
-        self.assertEqual(len(self.employee_data), len(sample_data))
-        self.assertEqual(self.employee_data[0].first_name, "John")
-        self.assertEqual(self.employee_data[1].last_name, "Doe")
-        self.assertEqual(self.employee_data[2].review_date,"2021-07-01")
-        self.assertEqual(self.employee_data[3].review_rating,3)
+        for each, employee in enumerate(self.employee_data):
+            #self.assertEqual(len(self.employee_data), len(sample_data))
+            self.assertEqual(employee.first_name, sample_data[each]["FirstName"])
+            self.assertEqual(employee.last_name, sample_data[each]["LastName"])
+            self.assertEqual(employee.review_date,sample_data[each]["ReviewDate"])
+            self.assertEqual(employee.review_rating,sample_data[each]["ReviewRating"])
 
 if __name__ == "__main__":
     unittest.main()

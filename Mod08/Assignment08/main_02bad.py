@@ -26,7 +26,7 @@ menu_choice = ''
 # Beginning of the main body of this script
 employees = proc_cl.FileProcessor.read_employee_data_from_file(
                 file_name=proc_cl.FILE_NAME,
-                employee_data=employees,
+                employee_data=employees),
                 employee_type=d_cl.Employee)  # Note this is the class name (ignore the warning)
 
 # Repeat the following tasks

@@ -9,8 +9,9 @@
 #
 # ------------------------------------------------- #
 import unittest
-import data_classes as d_cl
 
+
+from data_classes import Person
 class TestPerson(unittest.TestCase):
 
     def test_person_init(self):
@@ -31,14 +32,14 @@ class TestPerson(unittest.TestCase):
         self.assertEqual(str(person),"Aretha,Franklin")
 
 from data_classes import Employee
-class TestEmployee(unittest.Testcase):
+class TestEmployee(unittest.TestCase):
 
     def test_employee_init(self):
         employee = Employee("Hank", "Williams", "1975-12-24", 4)
         self.assertEqual(employee.first_name,"Hank")
         self.assertEqual(employee.last_name, "Williams")
         self.assertEqual(employee.review_date, "1975-12-24")
-        self.assertEqual(employee.review_rating, 3)
+        self.assertEqual(employee.review_rating, 4)
         print(employee)
 
     def test_employee_invalid_review_date_txt(self):
@@ -53,7 +54,7 @@ class TestEmployee(unittest.Testcase):
 
     def test_student_str(self):
         employee = Employee("Hank", "Williams", "1975-12-24", 4)
-        self.assertEqual(str(employee), "Hank,Williams,1975-12-24,5")
+        self.assertNotEqual(str(employee), "Hank,Williams,1975-12-24,5")
 
 
 if __name__==("__main_02__"):

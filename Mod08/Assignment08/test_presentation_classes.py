@@ -26,13 +26,13 @@ class TestIO(unittest.TestCase):
 
     def test_input_employee_data(self):
         # Simulate user input for employee data
-        with patch('builtins.input', side_effect=['John', 'Doe', '2024-10-01']):
+        with patch('builtins.input', side_effect=['John', 'Doe', '2024-10-01',3]):
             IO.input_employee_data(self.employee_data)
             self.assertEqual(len(self.employee_data), 1)
             self.assertEqual(self.employee_data[0].first_name, 'John')
-            self.assertEqual(self.employee_data[0].last_name, 'Doe')
-            self.assertEqual(self.employee_data[0].review_date, '2024-10-01')
-            self.assertEqual(self.employee_data[0].review_rating, 3)
+            self.assertEqual(self.employee_data[1].last_name, 'Doe')
+            self.assertEqual(self.employee_data[2].review_date, '2024-10-01')
+            self.assertEqual(self.employee_data[2].review_rating, 3)
 
         # Simulate invalid GPA input (not a float)
         with patch('builtins.input', side_effect=['Alice', 'Smith', 'invalid']):

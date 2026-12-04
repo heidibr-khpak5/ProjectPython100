@@ -26,7 +26,7 @@ class FileProcessor:
     @staticmethod
     def read_employee_data_from_file(file_name: str,
                                      employee_data: list,
-                                     employee_type: Employee):
+                                     employee_type:Employee):
         """ This function reads data from a json file and loads it into a list of dictionary rows
 
         ChangeLog: (Who, When, What)

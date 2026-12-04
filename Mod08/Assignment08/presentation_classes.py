@@ -113,7 +113,7 @@ class IO:
 
 
     @staticmethod
-    def input_employee_data(employee_data: list, employee_type: Employee):
+    def input_employee_data(employee_data: list,employee_type:Employee):
         """ This function gets the first name, last name, and GPA from the user
 
         ChangeLog: (Who, When, What)
@@ -130,14 +130,15 @@ class IO:
             employee_object.first_name = input("What is the employee's first name? ")
             employee_object.last_name = input("What is the employee's last name? ")
             while True:
-                try:  # I want to get the user to input the correct date format instead of starting over. Need to clean up many error messages from different modules
+                try:  # I want to get the user to input the correct date format instead
+                        # of starting over. Need to clean up many error messages from different modules
                     employee_object.review_date = input("What is their review date YYYY-MM-DD? ")
                     break
 
                 except ValueError as e:
                     IO.output_error_messages(
-                "Wrong format. Please enter in yyyy-mm-dd found in pres_cl"1
-                    ) # HB test to see if it works
+                        "Wrong format. Please enter in yyyy-mm-dd "
+                        "found in pres_cl")    # HB test to see if it works
 
             employee_object.review_rating = int(input("What is their review rating integer 1,2,3.4.5? "))
             employee_data.append(employee_object)

@@ -8,7 +8,7 @@
 import unittest
 import tempfile
 import json
-import data_classes as data
+import data_classes as d_cl
 from processing_classes import FileProcessor
 
 

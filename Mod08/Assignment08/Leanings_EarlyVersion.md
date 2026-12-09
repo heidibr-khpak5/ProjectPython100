@@ -2,7 +2,7 @@
 # My First Markdown file, adapted from my MSFT Word documents
 -->
 
-## Foundations of Python Programming:  Learnings
+## DRAFT Foundations of Python Programming:  Learnings
 
 ```
 Heidi Breslauer
@@ -24,14 +24,14 @@ I’m confident I could build a program in python to rename my photo files, all 
 
 I have ideas for a web app, with a smallish database( core 10-000 to 30,000 items), where I would use some commenting section from a third party, or build a separate commenting component. There are a lot of old stupid applications out there, finding a useful, reliable, reasonably priced component is all part of the fun. Of course once one starts thinking about this in detail, the cost of operations, localization, the cost of legal review, small prospects of paying users (wait, I just though of a  customer segment!).....Makes me wonder why I waited so long to take this class. Oops, then I remember.  Life happens.
 
- ### The Learning Process for Heidi
+ ### The Learning Process
 Randall worked very hard on the text, demos and assignments. He gave at least 3 examples of things: in the text, in the demos, in the labs and in the starter files. At first, My eyes could not see the diferences and it cost me time and mental frustration. After a few weeks I could pick up more subtle differences that helped me understand the concepts and the syntax. 
 Randall said it was 8-9 hours per week. I don’t think there was one week where I could do it in 9 hours. Many weeks were full time, beyond shopping and eating. I could never read all the external sources and look at all the videos. Some videos were useful but many were just to low a baud rate for transmitting useful information. The concepts all were part of bery basic and unrelated but necessary items, for example PyCharm. But you can’t do programming without a decent tool. By mid term I wanted time to review and put together what I had learned so far. 
 
-I found it hard to get into the rhythm of  the structure of tutorial + hand in assignment k and then new topic q&a. Hard to let go of the standard of decades ago, when the prof would go through the concepts, give a few examples, tell you about some gotchas, and I went of and studied the material and did the assignments, I tried to read the module notes before the sat Q&A but only managed a cursory read of 1/3 or ½ . 
+I found it hard to get into the rhythm of  the structure of tutorial + hand in assignment + and then new topic q&a. Hard to let go of the standard of decades ago, when the prof would go through the concepts, give a few examples, tell you about some gotchas, and I went of and studied the material and did the assignments, I tried to read the module notes before the sat Q&A but only managed a cursory read of 1/3 or ½ . 
 
 I do appreciate the teacher stressing that we needed to work through the labs. I tried to skip them and it was a problem. In my working through them I got details that I did not get from the notes. 
-My Journey Specifically.
+## My Journey Specifically.
 At first, I would read a module and the examples, and I would read it again the next morning, and it would look totally foreign to me. At first I thought my short-term memory was going, which sadly is possible at my age. But after a few weeks, the text and the forms the statement took were not so strange looking. At the end of the week 9, I was thinking of how to program the section of code that needed looping to each item in the row and each row in the table and I thought “That looks ugly, Python must have a better way to handle this. So I asked my personal tutor (I was using Copilot) that there has to way to make the looping easier and it suggest “enumerate”. I felt I had been “Pythonated” to see a form in my head and realize Python would not do that! It was cool!
 
 For some of the concepts, I developed my own mental model of how things could work based on years of work with software developers who often discussed state, memory allocation, and pointers. I used Copilot, my personal tutor, to discuss for example, how I would build a compiler for Python, Copilot would tell me where my mental model fit (in some way), but also where my model would lead me astray. I found talking about the hardware side of things really helped me understand how some of the program would be functioning. It tied together concepts that i lived with for years to (the new to me) python . And I am an engineer, I want to know how things work under the covers, not just flowing through boxes on a diagram.

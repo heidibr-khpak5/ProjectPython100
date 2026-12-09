@@ -5,6 +5,7 @@
 # ChangeLog: (Who, When, What)
 # HeidiBreslauer, 20261201, Created script
 # HeidiBreslauer, 20261203, fighting cwd, pycharm
+# HeidiBreslauer, 20261207, more ideas on validating dates
 # -------------------------------------------------------------------------------------- #
 
 menu:str = '''
@@ -119,6 +120,8 @@ class IO:
 
         ChangeLog: (Who, When, What)
         RRoot,1.1.2030,Created function
+        Heidi Breslauer, 20261207: added comment about adding more date validation with
+            normalize_date and (%y-%m-%d), strp and more
 
         :param employee_data: list of dictionary rows to be filled with input data
 
@@ -139,7 +142,9 @@ class IO:
                 except ValueError as e:
                     IO.output_error_messages(
                         "Wrong format. Please enter in yyyy-mm-dd "
-                        "found in pres_cl",e)    # HB test to see if it works
+                        "found in pres_cl",e)    # HB test to see which message gets printed
+                        # Heidi: I wanted to add validation that the date was a real date using
+                        # (%y-%m-%d) and normalize_date, but I ran out of time for this version
 
             employee_object.review_rating = int(input("What is their review rating integer 1,2,3.4.5? "))
             employee_data.append(employee_object)
